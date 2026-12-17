@@ -1,0 +1,55 @@
+import { getLatestVideos } from '@/lib/youtube';
+
+export default async function YouTubeSection() {
+  const videos = await getLatestVideos(8);
+
+  return (
+    <section id="youtube" className="py-16 border-t border-zinc-800">
+      <h2 className="text-3xl font-bold mb-8">Latest from YouTube</h2>
+      {videos.length === 0 ? (
+        <p className="text-zinc-400">No recent videos found.</p>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {videos.map((video) => (
+            <a
+              key={video.id}
+              href={video.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden hover:border-zinc-700 transition-colors"
+            >
+              <div className={`relative ${video.isShort ? 'aspect-[9/16] max-h-80 mx-auto' : 'aspect-video'} bg-zinc-800`}>
+                {video.thumbnail && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={video.thumbnail}
+                    alt={video.title}
+                    className="w-full h-full object-cover"
+                  />
+                )}
+              </div>
+              <div className="p-4">
+                <h3 className="font-medium line-clamp-2 group-hover:text-accent transition-colors">
+                  {video.title}
+                </h3>
+                <p className="text-xs text-zinc-500 mt-1">
+                  {new Date(video.published).toLocaleDateString()}
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+      <div className="mt-8 text-center">
+        <a
+          href="https://www.youtube.com/@PatrickSeeman"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-accent hover:underline"
+        >
+          View all on YouTube →
+        </a>
+      </div>
+    </section>
+  );
+}
