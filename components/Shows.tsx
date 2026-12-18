@@ -34,20 +34,20 @@ export default async function Shows() {
             return (
               <div
                 key={show.id}
-                className="bg-zinc-900/80 border border-zinc-700/60 rounded-lg p-5 hover:border-accent/40 hover:bg-zinc-900 transition-all"
+                className="bg-zinc-900/80 border border-zinc-700/60 rounded-lg p-4 sm:p-5 hover:border-accent/40 hover:bg-zinc-900 transition-all"
               >
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-                  <div>
-                    <h3 className="text-lg font-semibold">{show.title}</h3>
+                <div className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-2">
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-semibold leading-snug">{show.title}</h3>
                     {show.band && (
                       <span className="inline-block mt-1 text-xs font-medium bg-accent/20 text-accent px-2 py-0.5 rounded">
                         {show.band}
                       </span>
                     )}
                   </div>
-                  <div className="text-right text-sm text-zinc-300 sm:text-base">
-                    <div>{dateStr}</div>
-                    <div className="text-accent font-medium">{timeStr} ET</div>
+                  <div className="flex items-baseline gap-2 text-sm text-zinc-300 sm:flex-col sm:items-end sm:gap-0 sm:text-right sm:text-base">
+                    <div className="whitespace-nowrap">{dateStr}</div>
+                    <div className="text-accent font-medium whitespace-nowrap">{timeStr} ET</div>
                   </div>
                 </div>
                 {show.location && (
