@@ -1,4 +1,5 @@
 import Hero from '@/components/Hero';
+import FeaturedSection from '@/components/FeaturedSection';
 import About from '@/components/About';
 import Shows from '@/components/Shows';
 import YouTubeSection from '@/components/YouTubeSection';
@@ -12,6 +13,7 @@ export default function Home() {
   return (
     <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <Hero />
+      <FeaturedSection />
       <About />
       <Shows />
       <YouTubeSection />
