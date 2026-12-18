@@ -8,7 +8,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        accent: '#e11d48', // rose-600 for guitarist energy
+        accent: '#14b8a6', // teal-500, matches Blue Moon Burst guitar
       },
     },
   },
