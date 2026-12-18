@@ -18,13 +18,15 @@ export default async function YouTubeSection() {
               rel="noopener noreferrer"
               className="group block bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden hover:border-zinc-700 transition-colors"
             >
-              <div className={`relative ${video.isShort ? 'aspect-[9/16] max-h-80 mx-auto' : 'aspect-video'} bg-zinc-800`}>
+              <div
+                className={`relative bg-zinc-800 ${video.isShort ? 'aspect-[9/16] max-h-[28rem] mx-auto' : 'aspect-video'}`}
+              >
                 {video.thumbnail && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={video.thumbnail}
                     alt={video.title}
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full ${video.isShort ? 'object-contain' : 'object-cover'}`}
                   />
                 )}
               </div>
@@ -34,6 +36,7 @@ export default async function YouTubeSection() {
                 </h3>
                 <p className="text-xs text-zinc-500 mt-1">
                   {new Date(video.published).toLocaleDateString()}
+                  {video.isShort && <span className="ml-2 text-accent">Short</span>}
                 </p>
               </div>
             </a>
