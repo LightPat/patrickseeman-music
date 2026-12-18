@@ -21,12 +21,14 @@ async function readBandsConfig(): Promise<Record<string, { name: string; link?: 
 }
 
 function parseCSV(content: string): string[] {
-  const lines = content.trim().split('\n').slice(1); // skip header
+  const lines = content.trim().split('\n');
+  // Skip a header row only if the first line looks like one
+  const start = /^song/i.test(lines[0]?.trim() || '') ? 1 : 0;
   return lines
+    .slice(start)
     .map((line) => line.trim())
     .filter((line) => line.length > 0)
     .map((line) => {
-      // Take first column if comma-separated, otherwise whole line
       const first = line.split(',')[0].replace(/^"|"$/g, '').trim();
       return first || line;
     });

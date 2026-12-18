@@ -11,7 +11,8 @@ export const revalidate = 3600; // Revalidate every hour
 export default function Home() {
   return (
     <>
-      <div className="absolute inset-x-0 top-0 h-[480px] -z-10 bg-gradient-to-b from-accent/12 via-accent/5 to-transparent pointer-events-none" />
+      {/* Full-width spotlight gradient behind the header */}
+      <div className="absolute inset-x-0 top-0 h-[520px] -z-10 pointer-events-none bg-[radial-gradient(ellipse_70%_70%_at_50%_100%,_var(--tw-gradient-stops))] from-accent/20 via-accent/8 to-transparent" />
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <Hero />
         <About />
