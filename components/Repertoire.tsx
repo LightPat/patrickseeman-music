@@ -29,12 +29,11 @@ export default async function Repertoire() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm text-accent hover:underline"
-                    onClick={(e) => e.stopPropagation()}
                   >
                     Visit site
                   </a>
                 )}
-                <span className="text-zinc-500 group-open:rotate-180 transition-transform">
+                <span className="text-zinc-500 group-open:rotate-180 transition-transform text-lg leading-none">
                   ▾
                 </span>
               </div>
