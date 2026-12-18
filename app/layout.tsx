@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Patrick Seeman | Cleveland / Akron Guitarist',
+  title: 'Patrick Seeman Music',
   description: 'Melodic metal, rock, and worship guitarist based in Cleveland / Akron. Originals, sessions, and performances with Bounce! and Civic Summer.',
   openGraph: {
-    title: 'Patrick Seeman | Cleveland / Akron Guitarist',
+    title: 'Patrick Seeman Music',
     description: 'Melodic metal · rock · worship',
   },
   icons: {

@@ -1,7 +1,7 @@
 export default function About() {
   return (
-    <section id="about" className="py-16 border-t border-zinc-800">
-      <h2 className="text-3xl font-bold mb-6">About</h2>
+    <section id="about" className="py-16 border-t border-zinc-800/60">
+      <h2 className="section-header">About</h2>
       <div className="flex flex-col md:flex-row gap-8 items-start">
         <div className="flex-1 prose prose-invert max-w-none text-zinc-300 leading-relaxed space-y-4">
           <p>
@@ -15,7 +15,7 @@ export default function About() {
           </p>
         </div>
         <div className="w-full md:w-64 flex-shrink-0">
-          <div className="aspect-square bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden">
+          <div className="aspect-square bg-zinc-900 border border-zinc-700/60 rounded-lg overflow-hidden shadow-lg shadow-black/40">
             <img
               src="/patrick.jpg"
               alt="Patrick Seeman holding his guitar"

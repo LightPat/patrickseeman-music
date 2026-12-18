@@ -4,8 +4,8 @@ export default async function YouTubeSection() {
   const videos = await getLatestVideos(8);
 
   return (
-    <section id="youtube" className="py-16 border-t border-zinc-800">
-      <h2 className="text-3xl font-bold mb-8">Latest from YouTube</h2>
+    <section id="youtube" className="py-16 border-t border-zinc-800/60">
+      <h2 className="section-header">Latest from YouTube</h2>
       {videos.length === 0 ? (
         <p className="text-zinc-400">No recent videos found.</p>
       ) : (
@@ -16,7 +16,7 @@ export default async function YouTubeSection() {
               href={video.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden hover:border-zinc-700 transition-colors"
+              className="group block bg-zinc-900/80 border border-zinc-700/60 rounded-lg overflow-hidden hover:border-accent/40 transition-all"
             >
               <div
                 className={`relative bg-zinc-800 ${video.isShort ? 'aspect-[9/16] max-h-[28rem] mx-auto' : 'aspect-video'}`}
@@ -48,7 +48,7 @@ export default async function YouTubeSection() {
           href="https://www.youtube.com/@PatrickSeeman"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-accent hover:underline"
+          className="text-accent hover:underline font-medium"
         >
           View all on YouTube →
         </a>

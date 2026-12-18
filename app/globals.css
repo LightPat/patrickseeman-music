@@ -4,6 +4,16 @@
 
 @layer base {
   body {
-    @apply bg-zinc-950 text-zinc-100 antialiased;
+    @apply bg-gradient-to-b from-zinc-950 via-zinc-950 to-zinc-900 text-zinc-100 antialiased;
+  }
+}
+
+@layer components {
+  .section-header {
+    @apply text-3xl font-bold mb-8 relative inline-block;
+  }
+  .section-header::after {
+    content: '';
+    @apply absolute left-0 -bottom-2 w-16 h-1 bg-accent rounded-full;
   }
 }
