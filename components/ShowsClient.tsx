@@ -24,7 +24,7 @@ function getCalendarUrl(show: Show): string {
   const text = encodeURIComponent(show.title);
   const location = show.location ? `&location=${encodeURIComponent(show.location)}` : '';
   const details = encodeURIComponent(`${show.band} show with Patrick Seeman`);
-  return `https://www.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${dates}${location}&details=${details}`;
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${dates}${location}&details=${details}`;
 }
 
 const CalendarIcon = () => (
