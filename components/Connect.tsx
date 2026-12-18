@@ -60,7 +60,7 @@ export default async function Connect() {
   ];
 
   return (
-    <section id="connect" className="py-16 border-t border-zinc-800/60">
+    <section id="connect" className="py-10 sm:py-16 border-t border-zinc-800/60">
       <h2 className="section-header">Connect</h2>
       <div className="flex flex-wrap gap-3 mb-8">
         {links.map((link) => (

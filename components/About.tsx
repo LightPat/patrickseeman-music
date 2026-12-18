@@ -1,6 +1,6 @@
 export default function About() {
   return (
-    <section id="about" className="py-16 border-t border-zinc-800/60">
+    <section id="about" className="py-10 sm:py-16 border-t border-zinc-800/60">
       <h2 className="section-header">About</h2>
       <div className="flex flex-col md:flex-row gap-8 items-start">
         <div className="flex-1 prose prose-invert max-w-none text-zinc-300 leading-relaxed space-y-4">

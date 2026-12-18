@@ -15,7 +15,7 @@ const originals = [
 
 export default function Originals() {
   return (
-    <section id="originals" className="py-16 border-t border-zinc-800/60">
+    <section id="originals" className="py-10 sm:py-16 border-t border-zinc-800/60">
       <h2 className="section-header">Originals</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
         {originals.map((video) => (

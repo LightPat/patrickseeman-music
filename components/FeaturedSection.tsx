@@ -11,7 +11,7 @@ const featuredVideos = [
 
 export default function FeaturedSection() {
   return (
-    <section className="py-16 border-t border-zinc-800/60 text-center">
+    <section className="py-10 sm:py-16 border-t border-zinc-800/60 text-center">
       <h2 className="section-header">Featured</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto justify-items-center">
         {featuredVideos.map((video, index) => (

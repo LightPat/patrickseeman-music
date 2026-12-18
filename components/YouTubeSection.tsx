@@ -4,7 +4,7 @@ export default async function YouTubeSection() {
   const videos = await getLatestVideos(8);
 
   return (
-    <section id="youtube" className="py-16 border-t border-zinc-800/60">
+    <section id="youtube" className="py-10 sm:py-16 border-t border-zinc-800/60">
       <h2 className="section-header">Latest from YouTube</h2>
       {videos.length === 0 ? (
         <p className="text-zinc-400">No recent videos found.</p>

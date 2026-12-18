@@ -8,7 +8,7 @@ export default async function Repertoire() {
   }
 
   return (
-    <section id="repertoire" className="py-16 border-t border-zinc-800/60">
+    <section id="repertoire" className="py-10 sm:py-16 border-t border-zinc-800/60">
       <h2 className="section-header">Repertoire</h2>
       <div className="space-y-6">
         {bands.map((band) => (
