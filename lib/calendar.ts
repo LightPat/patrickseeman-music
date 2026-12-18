@@ -1,5 +1,5 @@
 import ICAL from 'ical.js';
-import { addDays, isAfter } from 'date-fns';
+import { addDays, addHours, isAfter } from 'date-fns';
 
 const CALENDARS = [
   {
@@ -38,7 +38,9 @@ async function fetchAndParseCalendar(url: string, band: string): Promise<Show[]>
         const event = new ICAL.Event(vevent);
         const start = event.startDate.toJSDate();
         const end = event.endDate?.toJSDate();
-        if (!isAfter(start, now) || isAfter(start, futureCutoff)) return null;
+        const relevant = end || start;
+        // Keep if (end or start) + 4 hours is still in the future
+        if (!isAfter(addHours(relevant, 4), now) || isAfter(start, futureCutoff)) return null;
 
         return {
           id: `${band}-${event.uid}`,
