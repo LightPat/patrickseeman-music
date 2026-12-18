@@ -9,7 +9,7 @@ export default async function YouTubeSection() {
       {videos.length === 0 ? (
         <p className="text-zinc-400">No recent videos found.</p>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {videos.map((video) => (
             <a
               key={video.id}
@@ -18,25 +18,22 @@ export default async function YouTubeSection() {
               rel="noopener noreferrer"
               className="group block bg-zinc-900/80 border border-zinc-700/60 rounded-lg overflow-hidden hover:border-accent/40 transition-all"
             >
-              <div
-                className={`relative bg-zinc-800 ${video.isShort ? 'aspect-[9/16] max-h-[28rem] mx-auto' : 'aspect-video'}`}
-              >
+              <div className="relative aspect-video bg-zinc-800">
                 {video.thumbnail && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={video.thumbnail}
                     alt={video.title}
-                    className={`w-full h-full ${video.isShort ? 'object-contain' : 'object-cover'}`}
+                    className="w-full h-full object-cover"
                   />
                 )}
               </div>
-              <div className="p-4">
-                <h3 className="font-medium line-clamp-2 group-hover:text-accent transition-colors">
+              <div className="p-3">
+                <h3 className="font-medium text-sm line-clamp-2 group-hover:text-accent transition-colors">
                   {video.title}
                 </h3>
                 <p className="text-xs text-zinc-500 mt-1">
                   {new Date(video.published).toLocaleDateString()}
-                  {video.isShort && <span className="ml-2 text-accent">Short</span>}
                 </p>
               </div>
             </a>
