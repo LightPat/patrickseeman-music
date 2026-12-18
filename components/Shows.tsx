@@ -9,6 +9,10 @@ function formatInEastern(iso: string, options: Intl.DateTimeFormatOptions): stri
   });
 }
 
+function mapsUrl(location: string): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(location)}`;
+}
+
 export default async function Shows() {
   const shows = await getUpcomingShows();
 
@@ -31,11 +35,9 @@ export default async function Shows() {
               minute: '2-digit',
               hour12: true,
             });
-            return (
-              <div
-                key={show.id}
-                className="bg-zinc-900/80 border border-zinc-700/60 rounded-lg p-4 sm:p-5 hover:border-accent/40 hover:bg-zinc-900 transition-all"
-              >
+            const hasLocation = Boolean(show.location);
+            const card = (
+              <div className="bg-zinc-900/80 border border-zinc-700/60 rounded-lg p-4 sm:p-5 hover:border-accent/40 hover:bg-zinc-900 transition-all">
                 <div className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-2">
                   <div className="min-w-0">
                     <h3 className="text-lg font-semibold leading-snug">{show.title}</h3>
@@ -53,7 +55,24 @@ export default async function Shows() {
                 {show.location && (
                   <p className="mt-2 text-sm text-zinc-500">{show.location}</p>
                 )}
+                {hasLocation && (
+                  <p className="mt-2 text-xs text-accent/80">Tap for directions</p>
+                )}
               </div>
+            );
+
+            return hasLocation ? (
+              <a
+                key={show.id}
+                href={mapsUrl(show.location!)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
+              >
+                {card}
+              </a>
+            ) : (
+              <div key={show.id}>{card}</div>
             );
           })}
         </div>
