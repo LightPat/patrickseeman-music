@@ -15,12 +15,12 @@ export default function About() {
           </p>
         </div>
         <div className="w-full md:w-64 flex-shrink-0">
-          <div className="aspect-square bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden flex items-center justify-center text-zinc-500 text-sm text-center p-4">
-            {/* Replace this placeholder by adding public/patrick.jpg */}
-            <div>
-              <p className="font-medium text-zinc-400 mb-1">Photo coming soon</p>
-              <p className="text-xs">Add <code className="bg-zinc-800 px-1 rounded">public/patrick.jpg</code></p>
-            </div>
+          <div className="aspect-square bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden">
+            <img
+              src="/patrick.jpg"
+              alt="Patrick Seeman holding his guitar"
+              className="h-full w-full object-cover"
+            />
           </div>
         </div>
       </div>
