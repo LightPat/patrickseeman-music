@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-gradient-to-b from-zinc-950 via-zinc-950 to-zinc-900 text-zinc-100 antialiased;
+    @apply bg-zinc-950 text-zinc-100 antialiased relative;
   }
 }
 
