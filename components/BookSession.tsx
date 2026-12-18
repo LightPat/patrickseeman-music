@@ -7,6 +7,15 @@ export default function BookSession() {
       >
         Book a session
       </a>
+      <p className="mt-3 text-sm text-zinc-400">
+        or email me at{' '}
+        <a
+          href="mailto:music@patrickseeman.com"
+          className="text-accent hover:underline"
+        >
+          music@patrickseeman.com
+        </a>
+      </p>
     </section>
   );
 }
