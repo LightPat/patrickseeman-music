@@ -14,6 +14,6 @@
   }
   .section-header::after {
     content: '';
-    @apply absolute left-0 -bottom-2 w-16 h-1 bg-accent rounded-full;
+    @apply absolute left-0 bottom-[-0.35rem] w-full h-0.5 bg-accent rounded-full;
   }
 }
