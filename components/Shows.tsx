@@ -55,9 +55,6 @@ export default async function Shows() {
                 {show.location && (
                   <p className="mt-2 text-sm text-zinc-500">{show.location}</p>
                 )}
-                {hasLocation && (
-                  <p className="mt-2 text-xs text-accent/80">Tap for directions</p>
-                )}
               </div>
             );
 
