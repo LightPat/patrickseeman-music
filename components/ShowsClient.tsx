@@ -59,6 +59,7 @@ export default function ShowsClient({ shows }: { shows: Show[] }) {
             hour12: true,
           });
           const hasLocation = Boolean(show.location);
+          const calendarUrl = getCalendarUrl(show);
 
           return (
             <div
@@ -68,17 +69,18 @@ export default function ShowsClient({ shows }: { shows: Show[] }) {
               }`}
               onClick={hasLocation ? () => window.open(mapsUrl(show.location!), '_blank', 'noopener,noreferrer') : undefined}
             >
-              <a
-                href={getCalendarUrl(show)}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  window.open(calendarUrl, '_blank', 'noopener,noreferrer');
+                }}
                 className="absolute top-3 right-3 sm:top-auto sm:bottom-3 sm:right-3 flex items-center gap-1 text-zinc-400 hover:text-accent transition-colors z-10 p-1 rounded"
                 aria-label="Add to calendar"
               >
                 <CalendarIcon />
                 <span className="hidden sm:inline text-xs font-medium">Add to calendar</span>
-              </a>
+              </button>
 
               <div className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-2 pr-8 sm:pr-0">
                 <div className="min-w-0">
