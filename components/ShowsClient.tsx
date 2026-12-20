@@ -53,11 +53,21 @@ export default function ShowsClient({ shows }: { shows: Show[] }) {
             day: 'numeric',
             year: 'numeric',
           });
-          const timeStr = formatInEastern(show.start, {
+          const startTimeStr = formatInEastern(show.start, {
             hour: 'numeric',
             minute: '2-digit',
             hour12: true,
           });
+          const endTimeStr = show.end
+            ? formatInEastern(show.end, {
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true,
+              })
+            : null;
+          const timeDisplay = endTimeStr && endTimeStr !== startTimeStr
+            ? `${startTimeStr} – ${endTimeStr} ET`
+            : `${startTimeStr} ET`;
           const hasLocation = Boolean(show.location);
           const calendarUrl = getCalendarUrl(show);
 
@@ -93,7 +103,7 @@ export default function ShowsClient({ shows }: { shows: Show[] }) {
                 </div>
                 <div className="flex items-baseline gap-2 text-sm text-zinc-300 sm:flex-col sm:items-end sm:gap-0 sm:text-right sm:text-base">
                   <div className="whitespace-nowrap">{dateStr}</div>
-                  <div className="text-accent font-medium whitespace-nowrap">{timeStr} ET</div>
+                  <div className="text-accent font-medium whitespace-nowrap">{timeDisplay}</div>
                 </div>
               </div>
               {show.location && (
